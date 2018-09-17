@@ -12,7 +12,7 @@ The *test* folder is specifically for experiments which are designed to test any
 
 Lastly, the *experiments* folder is where experiments are stored. An experiment always consists of a config file and a script (both .py files). These are bundled together in one folder, such that each experiment specific files are in one place. The figure below illustrates the file structure explained above.
 
-SkyNEt \n
+SkyNEt  \n
     |
     /config
         |
