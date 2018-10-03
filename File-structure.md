@@ -34,5 +34,5 @@ Lastly, the *experiments* folder is where experiments are stored. An experiment 
         /boolean_logic
             |
             /boolean_logic.py
-            /[config]boolean_logic.py
+            /config_boolean_logic.py
 
