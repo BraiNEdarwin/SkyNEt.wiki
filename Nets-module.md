@@ -3,7 +3,7 @@ In this page, we describe the Nets module containing following scripts for the n
 2. staNNet: a class with the basic structure to define, train and load a standard NN
 3. predNNet: a child of staNNet with extra methods to train the control voltages by gradient descent (GD)
 
-Note: This page must be seen as work in progress. If something is unclear or you have comments/feedback, please send an email to me (h.ruiz@utwente.nl). I will appreciate it.
+Note: This page must be seen as work in progress. If something is unclear or you have comments/feedback, please send an email to me (h.ruiz@utwente.nl).
 
 # DataHandler
 DataHandler contains functions to pre-process and load the data needed for the neural net training:
@@ -21,4 +21,11 @@ NOTE: there is a kwarg `test_set = False` that controls the partition of the dat
 If you want to load data that you can use with the NN, for instance if you already trained it and want to asses its generalization performance, then GetData is the function you need. It is basically a wraper to convert numpy arrays into torch variables with the correct data type for the NN.
 The function assumes that the data loaded is a npz file with keys 'inputs' and 'outputs'.
 ## PrepData
-This is the first function you want to apply to a newly acquired data batch. 
+This is the first function you want to apply to a newly acquired data batch. The measurements must be in an training_NN_data.npz file with key 'data'. If the second argument is a list of directories with data, it goes through them and combines all sets into a single one. The first dimension being the number of samples, the second the number of electrodes for the first indices and the rest must be a time-series for that given voltage configuration. A mean and variance over these last indices is calculated. The data is cropped with a threshold (default value at 1000!) and scaled to volts or the desired units. The control voltages for the remaining data is shifted and scaled to lie in [0,1]. 
+Remember that the first indices represent the inputs defined by the task. We need to separate between inputs and control voltages for two reasons. First, for compatibility with the Genetic Algorithm (GA) and second because of the curse of dimensionality we cannot sample the electrodes defined as inputs, so their values must be for know task dependent.
+PrepData does not return any value but instead it saves the data to a directory called data4nn under the name 'combined_'+time-stamp. The format is a npz file with keys: inputs, cv_trafo, outputs, var_output, list_dirs. Please refer to the docstring for further info.
+
+# staNNet
+This is the base class containing the NN. When you initialize it with a data set, it constructs a network with the number of inputs given by the data. If you pass a string with the path to a saved NN as argument, it loads the NN. With the train_nn method you can train the NN and with the save_model method you can save it to a given path. The train_nn method must get learning_rate, nr_epochs as arguments. 
+# predNNet
+The predNNet is a child of staNNet so it has the same methods as above. In addition, with the method predict you can estimate the CVs needed for a given functionality. They are obtained by gradient descent on the CVs, which are not regarded as inputs to the NN anymore, but rather as biases of a layer on top of the input layer in the trained NN. Hence, this mode of the NN only accepts the inputs of the task for which you want to train the device. This all happens under the hood, so you only need to provide to the predict method the arguments data, learning_rate, nr_epochs, batch_size. The data has the same structure as if you would train the NN, see above.
