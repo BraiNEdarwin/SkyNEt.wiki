@@ -7,9 +7,10 @@ Note: This page must be seen as work in progress. If something is unclear or you
 
 # DataHandler
 DataHandler contains functions to pre-process and load the data needed for the neural net training:
-    1. DataLoader(data_dir, file_name, **kwargs)
-    2. GetData(dir_file, syst = 'cuda')
-    3. PrepData(main_dir, list_dirs, threshold = 1000)
+1. DataLoader(data_dir, file_name, **kwargs)
+2. GetData(dir_file, syst = 'cuda')
+3. PrepData(main_dir, list_dirs, threshold = 1000)
+
 More information about these functions can be found in their docstrings. Here we give a more general description.
 ## DataLoader
 The DataLoader loads and defines data structures suitable for use with the NN. It returns two objects,  
