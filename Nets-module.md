@@ -3,7 +3,10 @@ In this page, we describe the Nets module containing following scripts for the n
 2. staNNet: a class with the basic structure to define, train and load a standard NN
 3. predNNet: a child of staNNet with extra methods to train the control voltages by gradient descent (GD)
 
-Note: This page must be seen as work in progress. If something is unclear or you have comments/feedback, please send an email to me (h.ruiz@utwente.nl).
+Notes: 
+
+1.This page must be seen as work in progress. If something is unclear or you have comments/feedback, please send an email to me (h.ruiz@utwente.nl).
+2. The Nets module is based on PyTorch. If you do not have experience with this package but want to learn more about the inner workings of Nets, please go to [this tutorial](https://pytorch.org/tutorials/). However, unless you want to work under the hood, you will not need to deal with PyTorch.
 
 # DataHandler
 DataHandler contains functions to pre-process and load the data needed for the neural net training:
