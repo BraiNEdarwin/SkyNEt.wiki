@@ -16,7 +16,6 @@ Lastly, the *experiments* folder is where experiments are stored. An experiment 
     /config
         |
         /config_class.py
-        /config_template.py
     /instruments
         |
         /ADwin
